@@ -1,14 +1,19 @@
-import { useState } from 'react'
-import './App.css'
-import SignUpPage from './pages/sign_up/SignUp.jsx'
+import { useState } from 'react';
+import Navbar from './components/NavBar/Navbar.jsx';
+import SignUpPage from './pages/sign-up/SignUp.jsx';
+// import HomePage from './pages/home/Home';
+// import LoginPage from './pages/login/Login';
 
-function App() {
+export default function App() {
+  const [currentPage, setCurrentPage] = useState('SignUp');
 
   return (
-    <div className='container'>
-      <SignUpPage />
-    </div>
-  )
-}
+    <>
+      <Navbar currentPage={currentPage} setCurrentPage={setCurrentPage} />
 
-export default App
+      {currentPage === 'SignUp' && <SignUpPage />}
+      {/* {currentPage === 'home' && <HomePage />} */}
+      {/* {currentPage === 'login' && <LoginPage />} */}
+    </>
+  );
+}
