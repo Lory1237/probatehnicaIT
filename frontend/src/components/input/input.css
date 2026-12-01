@@ -1,0 +1,42 @@
+.input-wrapper {
+    height: 50px;
+    width: 150%;
+    display: flex;
+    border-bottom: 2px solid hsl(0, 0%, 100%);
+    gap: 10px;
+
+}
+
+input {
+    height: 100%;
+    width: 80%;
+    border-width: 0px;
+    border: none;
+    background: none;
+    color: white;
+
+}
+
+img {
+    height: 40px;
+    width: 38px;
+    object-fit: contain;
+}
+
+input::placeholder {
+    color: rgb(228, 228, 228);
+    opacity: 1;
+}
+
+input:focus {
+    outline: none;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff;
+    transition: background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s;
+}

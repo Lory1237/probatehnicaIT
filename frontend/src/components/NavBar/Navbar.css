@@ -1,0 +1,75 @@
+.hover-header-zone {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    z-index: 1000;
+}
+
+.site-header {
+    width: 100%;
+    height: 76px;
+    padding: 0 32px;
+    box-sizing: border-box;
+    background-color: rgb(43, 77, 214);
+    border-radius: 0 0 24px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Montserrat', sans-serif;
+
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.hover-header-zone:hover .site-header,
+.site-header:hover {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.site-header .brand-logo-img {
+    height: 50px;
+    width: auto;
+    display: block;
+}
+
+.site-header .brand-it {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.site-header .nav-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.site-header .nav-item {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.site-header .nav-item:hover {
+    opacity: 0.85;
+}
+
+.site-header .nav-item.active {
+    border-color: #ffffff;
+    border-width: 1px;
+    border-radius: 0%;
+
+}
