@@ -45,12 +45,13 @@
 
 .signup-container {
     background-color: rgba(43, 78, 214, 1);
-    border-radius: 50px;
+    border-radius: 30px;
     width: 553px;
     height: 613px;
     align-items: center;
     opacity: 1;
     z-index: 1;
+    margin-top: 30px;
 
 }
 
@@ -73,7 +74,7 @@
     flex-direction: column;
     justify-content: space-around;
     border: 2px solid rgba(43, 78, 214, 1);
-    height: 50%;
+    height: 60%;
     width: 50%;
     margin-left: 70px;
 
@@ -102,6 +103,6 @@ button {
     letter-spacing: 0%;
     text-align: center;
     vertical-align: middle;
-    margin-top: 50px;
+    margin-top: -10px;
     cursor: pointer;
 }

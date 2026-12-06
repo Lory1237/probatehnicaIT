@@ -1,42 +1,38 @@
-import './Navbar.css';
-import logoImage from "../../assets/logo.png"
-export default function Navbar({ currentPage, setCurrentPage }) {
-    function handleSelect(e, page) {
-        e.preventDefault();
-        setCurrentPage(page);
-    }
+import "./Navbar.css";
+import logoImage from "../../assets/logo.png";
+import { handlePageSelect } from "../../func/functii.js";
 
+export default function Navbar({ currentPage, setCurrentPage }) {
     return (
         <div className="hover-header-zone">
             <header className="site-header">
                 <img src={logoImage} alt="Logo" className="brand-logo-img" />
                 <a
-                    href="#home"
+                    href="#Home"
                     className="brand-logo"
-                    onClick={(e) => handleSelect(e, 'home')}
+                    onClick={(e) => handlePageSelect(e, "Home", setCurrentPage)}
                 >
-
                 </a>
 
                 <nav className="nav-actions">
                     <a
                         href="#Home"
-                        className={`nav-item ${currentPage === 'Home' ? 'active' : ''}`}
-                        onClick={(e) => handleSelect(e, 'Home')}
+                        className={`nav-item ${currentPage === "Home" ? "active" : ""}`}
+                        onClick={(e) => handlePageSelect(e, "Home", setCurrentPage)}
                     >
                         Home
                     </a>
                     <a
                         href="#SignUp"
-                        className={`nav-item nav-register ${currentPage === 'SignUp' ? 'active' : ''}`}
-                        onClick={(e) => handleSelect(e, 'SignUp')}
+                        className={`nav-item nav-register ${currentPage === "SignUp" ? "active" : ""}`}
+                        onClick={(e) => handlePageSelect(e, "SignUp", setCurrentPage)}
                     >
                         Register
                     </a>
                     <a
                         href="#Login"
-                        className={`nav-item  ${currentPage === 'Login' ? 'active' : ''}`}
-                        onClick={(e) => handleSelect(e, 'Login')}
+                        className={`nav-item ${currentPage === "Login" ? "active" : ""}`}
+                        onClick={(e) => handlePageSelect(e, "Login", setCurrentPage)}
                     >
                         Login
                     </a>
