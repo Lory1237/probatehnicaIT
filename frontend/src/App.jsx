@@ -29,7 +29,6 @@ export default function App() {
         currentPage={currentPage}
         setCurrentPage={setCurrentPage}
         isLoggedIn={isLoggedIn}
-        onLogout={handleLogout}
       />
 
       {currentPage === "Home" && (

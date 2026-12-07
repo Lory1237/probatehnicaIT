@@ -38,50 +38,6 @@
     user-select: none;
 }
 
-.home-sub-logo {
-    width: clamp(160px, 22vw, 300px);
-    height: auto;
-    max-height: 130px;
-    object-fit: contain;
-    display: block;
-    user-select: none;
-}
-
-.home-it-mark {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2% 4%;
-}
-
-.home-it-ring {
-    position: absolute;
-    width: 115%;
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    border: 3px solid #c9cdd4;
-    border-top-color: #1f56e8;
-    transform: rotate(-35deg);
-    pointer-events: none;
-}
-
-.home-it-letters {
-    position: relative;
-    font-size: clamp(3.5rem, 7vw, 6.2rem);
-    font-weight: 800;
-    line-height: 0.95;
-    color: #1f56e8;
-    letter-spacing: -0.04em;
-}
-
-.home-brand-title {
-    margin: 4% 0 0;
-    font-size: clamp(2rem, 4.2vw, 3.6rem);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #19181a;
-}
 
 .home-banner {
     position: relative;

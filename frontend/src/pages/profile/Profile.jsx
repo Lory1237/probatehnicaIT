@@ -6,10 +6,8 @@ import pfpPlaceholder from "../../assets/pfp.png";
 import Palnie from "../../assets/palnie.png";
 import { useState } from "react";
 
-export default function ProfilePage({ setCurrentPage, currentUser, setCurrentUser, onLogout }) {
+export default function ProfilePage({ currentUser, setCurrentUser, onLogout }) {
     const [avatarUrl, setAvatarUrl] = useState("");
-    const [sortOrder, setSortOrder] = useState("newest");
-
     const [isEditOpen, setIsEditOpen] = useState(false);
     const [newUsername, setNewUsername] = useState("");
     const [newPassword, setNewPassword] = useState("");
@@ -134,7 +132,6 @@ export default function ProfilePage({ setCurrentPage, currentUser, setCurrentUse
                     <button
                         type="button"
                         className="dark-btn dark-btn-bottom"
-                        onClick={() => setSortOrder((prev) => (prev === "newest" ? "oldest" : "newest"))}
                     >
                         <img src={Palnie} alt="Filters" className="filter-icon" />
                         <span>Filters</span>
