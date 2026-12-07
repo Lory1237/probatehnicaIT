@@ -258,3 +258,124 @@
 .dark-btn-bottom {
     margin-top: -33%;
 }
+
+.edit-popup-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.edit-popup-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: rgba(43, 78, 214, 1);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    box-sizing: border-box;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.edit-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.edit-popup-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.edit-popup-close {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: end;
+
+}
+
+.edit-popup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.edit-popup-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-popup-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.edit-popup-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background-color: #ffffff;
+    color: #1f2937;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.92rem;
+    box-sizing: border-box;
+}
+
+.edit-popup-error {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: rgba(254, 226, 226, 0.95);
+    color: #991b1b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.edit-popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+.edit-popup-save {
+    background-color: #423f42;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+.edit-popup-save:hover {
+    background-color: #322f32;
+}
+
+.logout-profile-btn {
+    width: auto;
+    min-width: 110px;
+}
+
+.edit-profile-btn {
+    width: auto;
+    min-width: 125px;
+}

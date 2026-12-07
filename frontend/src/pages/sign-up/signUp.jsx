@@ -1,5 +1,6 @@
 import "./SignUp.css"
 import InputObraznic from "../../components/input/input.jsx"
+import InputObraznicParola from "../../components/input-parola/input.jsx"
 import nameImage from "../../assets/name-icon.svg"
 import phoneImage from "../../assets/phone.png"
 import mailImage from "../../assets/mail.png"
@@ -15,6 +16,7 @@ export default function SignUpPage({ setCurrentPage }) {
     const [rememberMail, setRememberMail] = useState()
     const [rememberPassword, setRememberPassword] = useState()
     const [errorMsg, setErrorMsg] = useState("")
+    const [confirmPassword, setConfirmPassword] = useState("");
 
     const server = 'http://localhost:6969'
     async function handlesignUp(nume, telefon, mail, parola) {
@@ -26,7 +28,10 @@ export default function SignUpPage({ setCurrentPage }) {
             mail: mail,
             parola: parola
         }
-
+        if (parola !== confirmPassword) {
+            setErrorMsg("Parolele nu se potrivesc!");
+            return;
+        }
         try {
             const croiImiDaTigari = await fetch(server + '/user-post', {
                 method: 'POST',
@@ -62,8 +67,8 @@ export default function SignUpPage({ setCurrentPage }) {
                     <InputObraznic text={'Full name'} image={nameImage} setThing={setRememberName} />
                     <InputObraznic text={'Telephone'} image={phoneImage} setThing={setRememberPhon} />
                     <InputObraznic text={'E-Mail'} image={mailImage} setThing={setRememberMail} />
-                    <InputObraznic text={'Password'} image={lockImage} setThing={setRememberPassword} />
-                    <InputObraznic text={'Confirm password'} image={lockImage} setThing={setRememberPassword} />
+                    <InputObraznicParola type="password" text={'Password'} image={lockImage} setThing={setRememberPassword} />
+                    <InputObraznicParola text={'Confirm password'} image={lockImage} setThing={setConfirmPassword} />
                 </div>
 
                 <div className="button-wrapper">

@@ -1,5 +1,6 @@
 import "./Login.css";
 import InputObraznic from "../../components/input/input.jsx";
+import InputObraznicParola from "../../components/input-parola/input.jsx";
 import mailImage from "../../assets/mail.png";
 import lockImage from "../../assets/lokc.png";
 import testoasaImage from "../../assets/testoasa.png";
@@ -60,7 +61,7 @@ export default function LoginPage({ setCurrentPage, onLoginSuccess }) {
                         image={mailImage}
                         setThing={setRememberMail}
                     />
-                    <InputObraznic
+                    <InputObraznicParola
                         text="Password"
                         image={lockImage}
                         setThing={setRememberPassword}

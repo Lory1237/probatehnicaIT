@@ -9,13 +9,16 @@ import ProfilePage from "./pages/profile/Profile.jsx";
 export default function App() {
   const [currentPage, setCurrentPage] = useState("Home");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
 
-  const handleLoginSuccess = () => {
+  const handleLoginSuccess = (userData) => {
+    setCurrentUser(userData ?? null);
     setIsLoggedIn(true);
     setCurrentPage("Home");
   };
 
   const handleLogout = () => {
+    setCurrentUser(null);
     setIsLoggedIn(false);
     setCurrentPage("Home");
   };
@@ -49,7 +52,12 @@ export default function App() {
       )}
 
       {currentPage === "Profile" && (
-        <ProfilePage setCurrentPage={setCurrentPage} />
+        <ProfilePage
+          setCurrentPage={setCurrentPage}
+          currentUser={currentUser}
+          setCurrentUser={setCurrentUser}
+          onLogout={handleLogout}
+        />
       )}
     </>
   );
