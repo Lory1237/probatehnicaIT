@@ -2,7 +2,7 @@ import "./Navbar.css";
 import logoImage from "../../assets/logo.png";
 import { handlePageSelect } from "../../func/functii.js";
 
-export default function Navbar({ currentPage, setCurrentPage }) {
+export default function Navbar({ currentPage, setCurrentPage, isLoggedIn }) {
     return (
         <div className="hover-header-zone">
             <header className="site-header">
@@ -29,13 +29,23 @@ export default function Navbar({ currentPage, setCurrentPage }) {
                     >
                         Register
                     </a>
-                    <a
-                        href="#Login"
-                        className={`nav-item ${currentPage === "Login" ? "active" : ""}`}
-                        onClick={(e) => handlePageSelect(e, "Login", setCurrentPage)}
-                    >
-                        Login
-                    </a>
+                    {isLoggedIn ? (
+                        <a
+                            href="#Profile"
+                            className={`nav-item ${currentPage === "Profile" ? "active" : ""}`}
+                            onClick={(e) => handlePageSelect(e, "Profile", setCurrentPage)}
+                        >
+                            Profile
+                        </a>
+                    ) : (
+                        <a
+                            href="#Login"
+                            className={`nav-item ${currentPage === "Login" ? "active" : ""}`}
+                            onClick={(e) => handlePageSelect(e, "Login", setCurrentPage)}
+                        >
+                            Login
+                        </a>
+                    )}
                 </nav>
             </header>
         </div>

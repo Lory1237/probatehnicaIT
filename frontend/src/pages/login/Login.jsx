@@ -8,7 +8,7 @@ import personajeImage from "../../assets/personaje.png";
 import { useState } from "react";
 import { handlePageSelect } from "../../func/functii.js";
 
-export default function LoginPage({ setCurrentPage }) {
+export default function LoginPage({ setCurrentPage, onLoginSuccess }) {
     const [rememberMail, setRememberMail] = useState("");
     const [rememberPassword, setRememberPassword] = useState("");
 
@@ -39,7 +39,7 @@ export default function LoginPage({ setCurrentPage }) {
                 </div>
 
                 <div className="login-button-wrapper">
-                    <button onClick={() => { }}>
+                    <button onClick={() => onLoginSuccess?.()}>
                         Log in
                     </button>
                 </div>
