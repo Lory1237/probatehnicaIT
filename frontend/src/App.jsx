@@ -12,7 +12,7 @@ export default function App() {
 
   const handleLoginSuccess = () => {
     setIsLoggedIn(true);
-    setCurrentPage("Profile");
+    setCurrentPage("Home");
   };
 
   const handleLogout = () => {

@@ -11,8 +11,37 @@ import { handlePageSelect } from "../../func/functii.js";
 export default function LoginPage({ setCurrentPage, onLoginSuccess }) {
     const [rememberMail, setRememberMail] = useState("");
     const [rememberPassword, setRememberPassword] = useState("");
+    const [errorMsg, setErrorMsg] = useState("");
 
-    const server = "http://localhost:5173";
+    const server = "http://localhost:6969";
+
+    const handleLogin = async () => {
+        setErrorMsg("");
+
+        try {
+            const response = await fetch(`${server}/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    mail: rememberMail,
+                    parola: rememberPassword,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setErrorMsg(data.message || "Autentificare eșuată");
+                return;
+            }
+
+            onLoginSuccess?.(data.user);
+        } catch (err) {
+            setErrorMsg("Nu m-am putut conecta la server");
+        }
+    };
 
     return (
         <div className="login-page">
@@ -38,8 +67,10 @@ export default function LoginPage({ setCurrentPage, onLoginSuccess }) {
                     />
                 </div>
 
+                {errorMsg && <p className="redirect-text">{errorMsg}</p>}
+
                 <div className="login-button-wrapper">
-                    <button onClick={() => onLoginSuccess?.()}>
+                    <button onClick={handleLogin}>
                         Log in
                     </button>
                 </div>

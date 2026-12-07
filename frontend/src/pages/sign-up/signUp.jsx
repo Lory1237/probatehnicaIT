@@ -9,25 +9,43 @@ import selfieImage from "../../assets/selfiestick.png"
 import personajeImage from "../../assets/personaje.png"
 import { useState } from "react"
 
-export default function SignUpPage() {
+export default function SignUpPage({ setCurrentPage }) {
     const [remembername, setRememberName] = useState()
     const [rememberPhon, setRememberPhon] = useState()
     const [rememberMail, setRememberMail] = useState()
     const [rememberPassword, setRememberPassword] = useState()
+    const [errorMsg, setErrorMsg] = useState("")
 
-    const server = 'http://localhost:5173'
-    async function handlesignUp(nume, parola) {
+    const server = 'http://localhost:6969'
+    async function handlesignUp(nume, telefon, mail, parola) {
+        setErrorMsg("")
+
         const requestBody = {
             name: nume,
+            telefon: telefon,
+            mail: mail,
             parola: parola
         }
-        const croiImiDaTigari = await fetch(server + '/user-post', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify(requestBody)
-        })
 
-        console.log(croiImiDaTigari);
+        try {
+            const croiImiDaTigari = await fetch(server + '/user-post', {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(requestBody)
+            })
+
+            const data = await croiImiDaTigari.json()
+            console.log(croiImiDaTigari, data)
+
+            if (!croiImiDaTigari.ok) {
+                setErrorMsg(data.message || "Nu s-a putut crea contul")
+                return
+            }
+
+            setCurrentPage?.("Home")
+        } catch (err) {
+            setErrorMsg("Nu m-am putut conecta la server")
+        }
     }
     return (
         <div className="signup-page">
@@ -47,11 +65,13 @@ export default function SignUpPage() {
                     <InputObraznic text={'Password'} image={lockImage} setThing={setRememberPassword} />
                     <InputObraznic text={'Confirm password'} image={lockImage} setThing={setRememberPassword} />
                 </div>
+
                 <div className="button-wrapper">
+                    {errorMsg && <p className="error-message">{errorMsg}</p>}
                     <button
                         onClick={() => {
-                            handlesignUp(remembername, rememberPhon, rememberMail)
-                            console.log(remembername, ">>>>", rememberPhon, ">>>>", rememberMail)
+                            handlesignUp(remembername, rememberPhon, rememberMail, rememberPassword)
+                            console.log(remembername, ">>>>", rememberPhon, ">>>>", rememberMail, ">>>>", rememberPassword)
                         }}
                     >
                         Sign Up
